@@ -55,5 +55,18 @@
 |2 |Unity Gain Frequency f<sub>u</sub>| 100 Mhz |
 |3 |Load Capacitance C<sub>L</sub> | 10 pF|
 |4 | Supply Voltage | 1.8 V|
-|5 | Phase Margin | >60 &deg|
+|5 | Phase Margin | >60°|
+
+- First, we must scale each of the transistors in the opamp configuration. Instead of hand-calculating using Square-law equations, we use the g<sub>m</sub>/I<sub>d</sub>) methodology for a robust method of scaling. We start with two transistors, one PMOS and one NMOS. Both have a reference width of 10 um, length of 1 um and a finger number of 4.
+
+Test setup:
+
+<img width="882" height="702" alt="image" src="https://github.com/user-attachments/assets/e4e367d3-5f50-4a9c-814e-bf841e5f17e4" />
+
+
+- 
+
+
+
+
 
