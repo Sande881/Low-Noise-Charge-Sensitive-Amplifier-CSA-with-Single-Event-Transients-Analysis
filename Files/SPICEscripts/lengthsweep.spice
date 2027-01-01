@@ -1,0 +1,46 @@
+name=zap
+
+only_toplevel=true
+
+type=text
+
+value="
+.param L_val=0.5
+.control
+  echo L_um gm/Id gmro Ft Id/W Vgs> data.txt
+
+  foreach lv 0.25 0.5 1.0 1.5 2.0
+    alterparam L_val=$lv
+    reset
+
+    save @m.xm1.msky130_fd_pr__nfet_01v8[id] 
+    save @m.xm1.msky130_fd_pr__nfet_01v8[gm] 
+    save @m.xm1.msky130_fd_pr__nfet_01v8[gds] 
+    save @m.xm1.msky130_fd_pr__nfet_01v8[cgg]
+
+    dc Vgs_n 0.3 1.2 0.005
+
+    let id = abs(@m.xm1.msky130_fd_pr__nfet_01v8[id])
+    let gm     = @m.xm1.msky130_fd_pr__nfet_01v8[gm]
+    let gds    = @m.xm1.msky130_fd_pr__nfet_01v8[gds]
+    let cgg    = abs(@m.xm1.msky130_fd_pr__nfet_01v8[cgg])
+
+    let l_vec  = $lv
+    let gmid   = gm / id
+    let gmro   = gm / gds
+    let ft     = gm / (2 * pi * cgg)
+    let idw    = id * 1e5
+
+    foreach tgt 10 12 15 18 20
+      meas dc vgs_t when gmid=$tgt fall=1
+      meas dc gmro_t find gmro when gmid=$tgt fall=1
+      meas dc ft_t   find ft   when gmid=$tgt fall=1
+      meas dc idw_t  find idw  when gmid=$tgt fall=1
+      echo $lv $tgt $&gmro_t $&ft_t $&idw_t $&vgs_t >> data.txt
+     end
+end
+  echo ------------------------------------
+  shell cat data.txt 
+  echo ------------------------------------
+.endc
+"
