@@ -1,0 +1,27 @@
+.save all
+.save @m.xm1.msky130_fd_pr__nfet_01v8[id]
+.save @m.xm1.msky130_fd_pr__nfet_01v8[gm]
+.save @m.xm1.msky130_fd_pr__nfet_01v8[gds]
+.save @m.xm1.msky130_fd_pr__nfet_01v8[vdsat]
+.save @m.xm1.msky130_fd_pr__nfet_01v8[vth]
+.save @m.xm2.msky130_fd_pr__pfet_01v8_lvt[id]
+.save @m.xm2.msky130_fd_pr__pfet_01v8_lvt[gm]
+.save @m.xm2.msky130_fd_pr__pfet_01v8_lvt[gds]
+.save @m.xm2.msky130_fd_pr__pfet_01v8_lvt[vdsat]
+.save @m.xm2.msky130_fd_pr__pfet_01v8_lvt[vth]
+
+.control
+dc Vgs_n 0.2 1.8 0.01
+let gmid_n = @m.xm1.msky130_fd_pr__nfet_01v8[gm] / @m.xm1.msky130_fd_pr__nfet_01v8[id]
+let idw_n  = @m.xm1.msky130_fd_pr__nfet_01v8[id] / 10
+let gain_n = @m.xm1.msky130_fd_pr__nfet_01v8[gm] / @m.xm1.msky130_fd_pr__nfet_01v8[gds]
+plot gain_n vs gmid_n
+plot idw_n vs gmid_n ylog
+
+dc Vsg_p 0.2 1.8 0.01
+let gmid_p = @m.xm2.msky130_fd_pr__pfet_01v8_lvt[gm] / abs(@m.xm2.msky130_fd_pr__pfet_01v8_lvt[id])
+let idw_p  = abs(@m.xm2.msky130_fd_pr__pfet_01v8_lvt[id]) / 10
+let gain_p = @m.xm2.msky130_fd_pr__pfet_01v8_lvt[gm] / @m.xm2.msky130_fd_pr__pfet_01v8_lvt[gds]
+plot gain_p vs gmid_p 
+plot idw_p vs gmid_p ylog
+.endc
